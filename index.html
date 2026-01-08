@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Number Surprise 🎲</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 30px 25px 35px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 26px;
+        }
+
+        .number-box {
+            font-size: 72px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #764ba2;
+            transition: transform 0.2s ease;
+        }
+
+        .shake {
+            animation: shake 0.4s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .history {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .history span {
+            background: #f1f1f1;
+            padding: 6px 10px;
+            border-radius: 12px;
+            margin: 4px;
+            display: inline-block;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎲 Random Number</h1>
+    <p>Dari 1 sampai 50</p>
+
+    <div id="number" class="number-box">?</div>
+
+    <button onclick="generateNumber()">Generate 🎉</button>
+
+    <div class="history" id="history">
+        <p><b>History:</b></p>
+    </div>
+
+    <div class="footer">
+        Made just for fun 😆
+    </div>
+</div>
+
+<script>
+    const numberBox = document.getElementById("number");
+    const historyBox = document.getElementById("history");
+
+    function generateNumber() {
+        numberBox.classList.add("shake");
+
+        let interval = setInterval(() => {
+            numberBox.textContent = Math.floor(Math.random() * 50) + 1;
+        }, 50);
+
+        setTimeout(() => {
+            clearInterval(interval);
+            const finalNumber = Math.floor(Math.random() * 50) + 1;
+            numberBox.textContent = finalNumber;
+            numberBox.classList.remove("shake");
+
+            const span = document.createElement("span");
+            span.textContent = finalNumber;
+            historyBox.appendChild(span);
+
+        }, 800);
+    }
+</script>
+
+</body>
+</html>
